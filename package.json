@@ -1,0 +1,26 @@
+{
+  "name": "hoodle-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HOODLE (Hoodle NS) — Namespace Protocol for AI Agents on Robinhood Chain",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run start:dev -w @hoodle/api",
+    "dev:web": "npm run dev -w @hoodle/web",
+    "build": "npm run build -w @hoodle/api && npm run build -w @hoodle/web",
+    "build:api": "npm run build -w @hoodle/api",
+    "build:web": "npm run build -w @hoodle/web",
+    "start:api": "npm run start:prod -w @hoodle/api",
+    "start:web": "npm run start -w @hoodle/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "playwright": "^1.61.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

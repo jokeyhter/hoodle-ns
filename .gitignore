@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+# next
+apps/web/.next/
+apps/web/next-env.d.ts
+# nest build
+apps/api/dist/
+# runtime data (simulation db)
+apps/api/data/
+# foundry
+onchain/out/
+onchain/cache/
+onchain/broadcast/
+# secrets / env
+.env
+.env.local
+onchain/.env
+# os / misc
+.DS_Store
+*.log
+screenshots/
